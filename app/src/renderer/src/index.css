@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  -webkit-app-region: no-drag;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #080812;
+  color: #F1F5F9;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A55;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7C3AED60;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(20, 20, 42, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(42, 42, 85, 0.6);
+  border-radius: 16px;
+}
+
+.glass-card-hover {
+  transition: all 0.2s ease;
+}
+.glass-card-hover:hover {
+  border-color: rgba(124, 58, 237, 0.4);
+  background: rgba(26, 26, 62, 0.8);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgba(124, 58, 237, 0.1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #9F67FF 0%, #06B6D4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effects */
+.glow-violet {
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+}
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 4px;
+  background: rgba(42, 42, 85, 0.6);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+/* Nav active state */
+.nav-active {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(6, 182, 212, 0.1));
+  border-left: 2px solid #7C3AED;
+  color: #F1F5F9;
+}
+
+/* Drag region for title bar */
+.titlebar-drag {
+  -webkit-app-region: drag;
+}
+
+/* Recharts customizations */
+.recharts-text {
+  fill: #94A3B8 !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 11px !important;
+}
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(42, 42, 85, 0.5) !important;
+}
+.recharts-tooltip-wrapper {
+  filter: drop-shadow(0 4px 20px rgba(0,0,0,0.5));
+}
+
+/* Category colors */
+.cat-coding { color: #7C3AED; }
+.cat-browsing { color: #F59E0B; }
+.cat-communication { color: #06B6D4; }
+.cat-entertainment { color: #EF4444; }
+.cat-productivity { color: #10B981; }
+.cat-terminal { color: #84CC16; }
+.cat-system { color: #6B7280; }
+.cat-other { color: #6B7280; }
+
+.bg-cat-coding { background: #7C3AED; }
+.bg-cat-browsing { background: #F59E0B; }
+.bg-cat-communication { background: #06B6D4; }
+.bg-cat-entertainment { background: #EF4444; }
+.bg-cat-productivity { background: #10B981; }
+.bg-cat-terminal { background: #84CC16; }
+.bg-cat-system { background: #6B7280; }
+.bg-cat-other { background: #6B7280; }
+
+/* Animations */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+.pulse-ring {
+  animation: pulse-ring 2s ease-out infinite;
+}
