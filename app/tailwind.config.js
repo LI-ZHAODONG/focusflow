@@ -5,33 +5,34 @@ export default {
     extend: {
       colors: {
         bg: {
-          primary: '#080812',
-          secondary: '#0F0F20',
-          card: '#14142A',
-          hover: '#1C1C38'
+          primary: '#0C0A07',
+          secondary: '#131009',
+          card: '#1A1612',
+          hover: '#221E19'
         },
         border: {
-          subtle: '#1E1E40',
-          DEFAULT: '#2A2A55'
+          subtle: '#2C2620',
+          DEFAULT: '#3D3530'
         },
         accent: {
-          violet: '#7C3AED',
-          'violet-light': '#9F67FF',
-          cyan: '#06B6D4',
-          'cyan-light': '#22D3EE'
+          amber: '#F59E0B',
+          'amber-light': '#FCD34D',
+          teal: '#0D9488',
+          'teal-light': '#2DD4BF'
         },
         text: {
-          primary: '#F1F5F9',
-          secondary: '#94A3B8',
-          muted: '#475569'
+          primary: '#FAF9F6',
+          secondary: '#A8A29E',
+          muted: '#57534E'
         },
         category: {
-          coding: '#7C3AED',
-          browsing: '#F59E0B',
-          communication: '#06B6D4',
+          coding: '#F59E0B',
+          browsing: '#3B82F6',
+          communication: '#0D9488',
           entertainment: '#EF4444',
-          productivity: '#10B981',
-          terminal: '#84CC16',
+          productivity: '#22C55E',
+          terminal: '#A3E635',
+          system: '#6B7280',
           other: '#6B7280'
         }
       },
@@ -55,8 +56,8 @@ export default {
           '100%': { opacity: '1', transform: 'translateY(0)' }
         },
         glow: {
-          '0%': { boxShadow: '0 0 5px #7C3AED40' },
-          '100%': { boxShadow: '0 0 20px #7C3AED80, 0 0 40px #7C3AED30' }
+          '0%': { boxShadow: '0 0 5px #F59E0B40' },
+          '100%': { boxShadow: '0 0 20px #F59E0B80, 0 0 40px #F59E0B30' }
         }
       }
     }

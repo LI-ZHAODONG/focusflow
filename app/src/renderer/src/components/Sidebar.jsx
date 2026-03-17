@@ -5,8 +5,7 @@ import {
   AppWindow,
   Focus,
   BarChart3,
-  Settings,
-  Zap
+  Settings
 } from 'lucide-react'
 
 const NAV_ITEMS = [
@@ -19,9 +18,9 @@ const NAV_ITEMS = [
 
 export default function Sidebar() {
   return (
-    <aside className="w-[200px] shrink-0 flex flex-col bg-bg-secondary border-r border-border-subtle overflow-hidden">
+    <aside className="w-[188px] shrink-0 flex flex-col bg-bg-secondary border-r border-border-subtle overflow-hidden">
       {/* Nav items */}
-      <nav className="flex-1 px-3 py-4 flex flex-col gap-1">
+      <nav className="flex-1 px-2.5 py-4 flex flex-col gap-0.5">
         {NAV_ITEMS.map(({ to, icon: Icon, label }) => (
           <NavLink
             key={to}
@@ -29,7 +28,7 @@ export default function Sidebar() {
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 group ${
                 isActive
-                  ? 'bg-gradient-to-r from-accent-violet/20 to-accent-cyan/5 text-text-primary border border-accent-violet/30'
+                  ? 'bg-accent-amber/10 text-text-primary border border-accent-amber/25'
                   : 'text-text-secondary hover:text-text-primary hover:bg-bg-hover border border-transparent'
               }`
             }
@@ -37,12 +36,8 @@ export default function Sidebar() {
             {({ isActive }) => (
               <>
                 <Icon
-                  size={16}
-                  className={
-                    isActive
-                      ? 'text-accent-violet-light'
-                      : 'text-text-muted group-hover:text-text-secondary'
-                  }
+                  size={15}
+                  className={isActive ? 'text-accent-amber' : 'text-text-muted group-hover:text-text-secondary'}
                 />
                 {label}
               </>
@@ -51,14 +46,14 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      {/* Bottom settings */}
-      <div className="px-3 pb-4 border-t border-border-subtle pt-3">
+      {/* Bottom: Settings + version */}
+      <div className="px-2.5 pb-4 border-t border-border-subtle pt-3 flex flex-col gap-1">
         <NavLink
           to="/settings"
           className={({ isActive }) =>
             `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 group ${
               isActive
-                ? 'bg-gradient-to-r from-accent-violet/20 to-accent-cyan/5 text-text-primary border border-accent-violet/30'
+                ? 'bg-accent-amber/10 text-text-primary border border-accent-amber/25'
                 : 'text-text-secondary hover:text-text-primary hover:bg-bg-hover border border-transparent'
             }`
           }
@@ -66,23 +61,21 @@ export default function Sidebar() {
           {({ isActive }) => (
             <>
               <Settings
-                size={16}
-                className={
-                  isActive
-                    ? 'text-accent-violet-light'
-                    : 'text-text-muted group-hover:text-text-secondary'
-                }
+                size={15}
+                className={isActive ? 'text-accent-amber' : 'text-text-muted group-hover:text-text-secondary'}
               />
               Settings
             </>
           )}
         </NavLink>
 
-        <div className="mt-3 px-3 py-2 rounded-xl bg-bg-card border border-border-subtle">
-          <p className="text-[10px] text-text-muted font-medium uppercase tracking-wider mb-1">
-            FocusFlow
-          </p>
-          <p className="text-[10px] text-text-muted">v1.0.0 — Pro</p>
+        <div className="mt-2 mx-1 px-3 py-2 rounded-xl border border-border-subtle"
+          style={{ background: 'rgba(245,158,11,0.04)' }}>
+          <div className="flex items-center gap-1.5">
+            <div className="w-1.5 h-1.5 rounded-full bg-accent-amber" />
+            <p className="text-[10px] text-text-muted font-semibold uppercase tracking-wider">FocusFlow</p>
+          </div>
+          <p className="text-[10px] text-text-muted mt-0.5">v1.0.0</p>
         </div>
       </div>
     </aside>

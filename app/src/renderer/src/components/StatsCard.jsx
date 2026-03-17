@@ -1,12 +1,12 @@
-export default function StatsCard({ icon: Icon, label, value, sub, color = '#7C3AED', trend }) {
+export default function StatsCard({ icon: Icon, label, value, sub, color = '#F59E0B', trend }) {
   return (
-    <div className="glass-card glass-card-hover p-5 flex flex-col gap-3">
+    <div className="glass-card glass-card-hover p-4 flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <div
-          className="w-9 h-9 rounded-xl flex items-center justify-center"
-          style={{ background: `${color}20`, border: `1px solid ${color}30` }}
+          className="w-8 h-8 rounded-lg flex items-center justify-center"
+          style={{ background: `${color}15`, border: `1px solid ${color}25` }}
         >
-          <Icon size={16} style={{ color }} />
+          <Icon size={15} style={{ color }} />
         </div>
         {trend !== undefined && (
           <span
@@ -18,8 +18,7 @@ export default function StatsCard({ icon: Icon, label, value, sub, color = '#7C3
                   : 'bg-white/5 text-text-muted'
             }`}
           >
-            {trend > 0 ? '+' : ''}
-            {trend}%
+            {trend > 0 ? '+' : ''}{trend}%
           </span>
         )}
       </div>

@@ -1,3 +1,4 @@
+const { execFile } = require('child_process')
 const { saveSession, getCurrentDate } = require('./storage')
 
 let trackingInterval = null
@@ -121,19 +122,32 @@ function getAppDisplayName(appName) {
   return nameMap[lower] || appName.charAt(0).toUpperCase() + appName.slice(1)
 }
 
-async function getActiveWindowSafe() {
-  try {
-    const activeWin = require('active-win')
-    const result = await activeWin()
-    if (!result) return null
-    return {
-      name: result.owner?.name || 'unknown',
-      title: result.title || '',
-      path: result.owner?.path || ''
-    }
-  } catch (err) {
-    return null
-  }
+const WIN32_SCRIPT = [
+  'Add-Type -TypeDefinition \'using System;using System.Runtime.InteropServices;public class FF{[DllImport("user32.dll")]public static extern IntPtr GetForegroundWindow();[DllImport("user32.dll")]public static extern uint GetWindowThreadProcessId(IntPtr h,out uint p);}\'',
+  '$h=[FF]::GetForegroundWindow()',
+  '$p=0',
+  '[FF]::GetWindowThreadProcessId($h,[ref]$p)|Out-Null',
+  '$r=Get-Process -Id $p -EA SilentlyContinue',
+  'if($r){$r.ProcessName+"|"+$r.MainWindowTitle}'
+].join(';')
+
+function getActiveWindowSafe() {
+  return new Promise((resolve) => {
+    execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', WIN32_SCRIPT],
+      { timeout: 2500, windowsHide: true },
+      (err, stdout) => {
+        if (err || !stdout.trim()) return resolve(null)
+        const line = stdout.trim().split('\n')[0]
+        const sep = line.indexOf('|')
+        if (sep === -1) return resolve({ name: line.trim(), title: '', path: '' })
+        resolve({
+          name: line.substring(0, sep).trim(),
+          title: line.substring(sep + 1).trim(),
+          path: ''
+        })
+      }
+    )
+  })
 }
 
 function endCurrentSession() {

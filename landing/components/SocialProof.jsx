@@ -7,15 +7,13 @@ const STATS = [
 
 export default function SocialProof() {
   return (
-    <section className="py-12 border-y border-border relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.03]"
-        style={{ background: 'linear-gradient(90deg, #7C3AED, #06B6D4)' }} />
+    <section className="py-12 border-y border-border" style={{ background: '#F3F1EC' }}>
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {STATS.map((s) => (
-            <div key={s.label} className="flex flex-col items-center gap-1">
+            <div key={s.label} className="flex flex-col items-center gap-1.5">
               <span className="text-3xl font-black gradient-text">{s.value}</span>
-              <span className="text-sm text-slate-500">{s.label}</span>
+              <span className="text-sm text-ink-muted">{s.label}</span>
             </div>
           ))}
         </div>

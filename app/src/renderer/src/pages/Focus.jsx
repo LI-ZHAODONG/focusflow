@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef } from 'react'
-import { Play, Pause, Square, Check, Coffee, Target, Zap, ChevronRight } from 'lucide-react'
+import { Play, Pause, Square, Check, Coffee, Target, Zap } from 'lucide-react'
 import { formatDuration } from '../utils'
 
 const MODES = [
-  { id: 'focus', label: 'Focus', minutes: 25, color: '#7C3AED', icon: Zap },
-  { id: 'short', label: 'Short Break', minutes: 5, color: '#06B6D4', icon: Coffee },
-  { id: 'long', label: 'Long Break', minutes: 15, color: '#10B981', icon: Coffee }
+  { id: 'focus',  label: 'Focus',       minutes: 25, color: '#F59E0B', icon: Zap    },
+  { id: 'short',  label: 'Short Break', minutes: 5,  color: '#0D9488', icon: Coffee },
+  { id: 'long',   label: 'Long Break',  minutes: 15, color: '#3B82F6', icon: Coffee }
 ]
 
 function CircleTimer({ progress, size = 240, color }) {
@@ -15,14 +15,12 @@ function CircleTimer({ progress, size = 240, color }) {
 
   return (
     <svg width={size} height={size} className="-rotate-90">
-      {/* Background track */}
       <circle
         cx={size / 2} cy={size / 2} r={radius}
         fill="none"
-        stroke="rgba(42,42,85,0.5)"
+        stroke="rgba(44,38,32,0.6)"
         strokeWidth="8"
       />
-      {/* Progress arc */}
       <circle
         cx={size / 2} cy={size / 2} r={radius}
         fill="none"
@@ -30,7 +28,7 @@ function CircleTimer({ progress, size = 240, color }) {
         strokeWidth="8"
         strokeLinecap="round"
         strokeDasharray={`${dash} ${circumference}`}
-        style={{ transition: 'stroke-dasharray 0.5s ease', filter: `drop-shadow(0 0 8px ${color}60)` }}
+        style={{ transition: 'stroke-dasharray 0.5s ease', filter: `drop-shadow(0 0 8px ${color}70)` }}
       />
     </svg>
   )
@@ -46,7 +44,6 @@ export default function Focus() {
   const [pomodoroCount, setPomodoroCount] = useState(0)
   const intervalRef = useRef(null)
 
-  // Load today's focus sessions
   useEffect(() => {
     if (!window.focusflow) return
     window.focusflow.data.today().then((data) => {
@@ -78,9 +75,7 @@ export default function Focus() {
   }, [running])
 
   const handleStart = async () => {
-    if (timeLeft === 0) {
-      setTimeLeft(mode.minutes * 60)
-    }
+    if (timeLeft === 0) setTimeLeft(mode.minutes * 60)
     if (!sessionId && window.focusflow) {
       const session = await window.focusflow.focus.start(goal, mode.minutes)
       setSessionId(session.id)
@@ -92,15 +87,10 @@ export default function Focus() {
 
   const handleStop = async () => {
     setRunning(false)
-    if (sessionId && window.focusflow) {
-      await window.focusflow.focus.complete(sessionId, false)
-    }
+    if (sessionId && window.focusflow) await window.focusflow.focus.complete(sessionId, false)
     setSessionId(null)
     setTimeLeft(mode.minutes * 60)
-    // Reload sessions
-    window.focusflow?.data.today().then((data) => {
-      setCompletedSessions(data?.focusSessions || [])
-    })
+    window.focusflow?.data.today().then((data) => setCompletedSessions(data?.focusSessions || []))
   }
 
   const handleComplete = async (auto = false) => {
@@ -110,9 +100,7 @@ export default function Focus() {
     }
     setSessionId(null)
     setTimeLeft(mode.minutes * 60)
-    window.focusflow?.data.today().then((data) => {
-      setCompletedSessions(data?.focusSessions || [])
-    })
+    window.focusflow?.data.today().then((data) => setCompletedSessions(data?.focusSessions || []))
   }
 
   const switchMode = (m) => {
@@ -135,25 +123,24 @@ export default function Focus() {
   const totalFocusTime = completedFocus.reduce((a, s) => a + (s.duration || 0), 0)
 
   return (
-    <div className="flex flex-col gap-6 animate-fade-in">
+    <div className="flex flex-col gap-5 animate-fade-in">
       <div>
-        <h1 className="text-xl font-bold text-text-primary">Focus Timer</h1>
-        <p className="text-sm text-text-secondary mt-0.5">Pomodoro-style deep work sessions</p>
+        <h1 className="text-lg font-bold text-text-primary">Focus Timer</h1>
+        <p className="text-sm text-text-muted mt-0.5">Pomodoro-style deep work sessions</p>
       </div>
 
       <div className="grid grid-cols-3 gap-4">
-        {/* Timer */}
+        {/* Timer card */}
         <div className="col-span-2 glass-card p-8 flex flex-col items-center gap-6">
           {/* Mode switcher */}
-          <div className="flex items-center gap-2 bg-bg-card rounded-2xl p-1 border border-border-subtle">
+          <div className="flex items-center gap-1 p-1 rounded-xl border border-border-subtle"
+            style={{ background: 'rgba(26,22,18,0.6)' }}>
             {MODES.map((m) => (
               <button
                 key={m.id}
                 onClick={() => switchMode(m)}
-                className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
-                  mode.id === m.id
-                    ? 'text-white'
-                    : 'text-text-secondary hover:text-text-primary'
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                  mode.id === m.id ? 'text-bg-primary' : 'text-text-secondary hover:text-text-primary'
                 }`}
                 style={mode.id === m.id ? { background: m.color } : {}}
               >
@@ -164,7 +151,7 @@ export default function Focus() {
 
           {/* Circle timer */}
           <div className="relative">
-            <CircleTimer progress={progress} size={240} color={mode.color} />
+            <CircleTimer progress={progress} size={236} color={mode.color} />
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span
                 className="text-5xl font-bold font-mono tracking-tighter"
@@ -172,7 +159,7 @@ export default function Focus() {
               >
                 {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
               </span>
-              <span className="text-xs text-text-muted mt-1 uppercase tracking-wider">
+              <span className="text-xs text-text-muted mt-1.5 uppercase tracking-widest">
                 {running ? mode.label : 'Ready'}
               </span>
             </div>
@@ -186,7 +173,13 @@ export default function Focus() {
                 placeholder="What are you working on? (optional)"
                 value={goal}
                 onChange={(e) => setGoal(e.target.value)}
-                className="w-full bg-bg-card border border-border-subtle rounded-xl px-4 py-2.5 text-sm text-text-primary placeholder-text-muted outline-none focus:border-accent-violet transition-colors text-center"
+                className="w-full border rounded-xl px-4 py-2.5 text-sm text-text-primary placeholder-text-muted outline-none transition-colors text-center"
+                style={{
+                  background: 'rgba(26,22,18,0.7)',
+                  borderColor: 'rgba(44,38,32,0.8)'
+                }}
+                onFocus={(e) => (e.target.style.borderColor = '#F59E0B80')}
+                onBlur={(e) => (e.target.style.borderColor = 'rgba(44,38,32,0.8)')}
               />
             </div>
           )}
@@ -203,27 +196,34 @@ export default function Focus() {
             {!running ? (
               <button
                 onClick={handleStart}
-                className="flex items-center gap-2 px-8 py-3 rounded-2xl text-white font-semibold text-sm transition-all hover:scale-105 active:scale-95 glow-violet"
-                style={{ background: `linear-gradient(135deg, ${mode.color}, ${mode.color}CC)` }}
+                className="flex items-center gap-2 px-8 py-3 rounded-xl text-bg-primary font-semibold text-sm transition-all hover:scale-105 active:scale-95"
+                style={{ background: `linear-gradient(135deg, ${mode.color}, ${mode.color}DD)`,
+                  boxShadow: `0 4px 20px ${mode.color}40` }}
               >
-                <Play size={16} fill="white" />
+                <Play size={15} fill="currentColor" />
                 {timeLeft === totalSeconds ? 'Start' : 'Resume'}
               </button>
             ) : (
               <button
                 onClick={handlePause}
-                className="flex items-center gap-2 px-8 py-3 rounded-2xl bg-bg-card border border-border text-text-primary font-semibold text-sm transition-all hover:bg-bg-hover"
+                className="flex items-center gap-2 px-8 py-3 rounded-xl font-semibold text-sm transition-all hover:bg-bg-hover"
+                style={{ background: 'rgba(26,22,18,0.7)', border: '1px solid rgba(44,38,32,0.8)',
+                  color: '#FAF9F6' }}
               >
-                <Pause size={16} />
+                <Pause size={15} />
                 Pause
               </button>
             )}
             {(running || sessionId) && (
               <button
                 onClick={handleStop}
-                className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 font-medium text-sm hover:bg-red-500/20 transition-colors"
+                className="flex items-center gap-2 px-5 py-3 rounded-xl font-medium text-sm transition-colors"
+                style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)',
+                  color: '#F87171' }}
+                onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(239,68,68,0.18)')}
+                onMouseLeave={(e) => (e.currentTarget.style.background = 'rgba(239,68,68,0.1)')}
               >
-                <Square size={14} />
+                <Square size={13} />
                 Stop
               </button>
             )}
@@ -234,37 +234,32 @@ export default function Focus() {
             {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
-                className="w-2.5 h-2.5 rounded-full transition-all"
+                className="w-2 h-2 rounded-full transition-all"
                 style={{
-                  background:
-                    i < pomodoroCount % 4
-                      ? mode.color
-                      : 'rgba(42,42,85,0.6)',
-                  boxShadow: i < pomodoroCount % 4 ? `0 0 6px ${mode.color}` : 'none'
+                  background: i < pomodoroCount % 4 ? mode.color : 'rgba(44,38,32,0.7)',
+                  boxShadow: i < pomodoroCount % 4 ? `0 0 6px ${mode.color}80` : 'none'
                 }}
               />
             ))}
             <span className="text-xs text-text-muted ml-1">
-              {pomodoroCount} pomodoro{pomodoroCount !== 1 ? 's' : ''} today
+              {pomodoroCount} session{pomodoroCount !== 1 ? 's' : ''} today
             </span>
           </div>
         </div>
 
         {/* Session history */}
         <div className="glass-card p-5 flex flex-col gap-4">
-          <div>
-            <h2 className="text-sm font-semibold text-text-primary">Today's Sessions</h2>
-            <div className="grid grid-cols-2 gap-2 mt-3">
-              <div className="bg-bg-card rounded-xl p-3 border border-border-subtle">
-                <p className="text-lg font-bold" style={{ color: MODES[0].color }}>
-                  {completedFocus.length}
-                </p>
-                <p className="text-[10px] text-text-muted mt-0.5">Completed</p>
-              </div>
-              <div className="bg-bg-card rounded-xl p-3 border border-border-subtle">
-                <p className="text-lg font-bold text-text-primary">{formatDuration(totalFocusTime)}</p>
-                <p className="text-[10px] text-text-muted mt-0.5">Total focus</p>
-              </div>
+          <h2 className="text-sm font-semibold text-text-primary">Today's Sessions</h2>
+          <div className="grid grid-cols-2 gap-2">
+            <div className="rounded-xl p-3 border border-border-subtle"
+              style={{ background: 'rgba(245,158,11,0.07)' }}>
+              <p className="text-lg font-bold text-accent-amber">{completedFocus.length}</p>
+              <p className="text-[10px] text-text-muted mt-0.5">Completed</p>
+            </div>
+            <div className="rounded-xl p-3 border border-border-subtle"
+              style={{ background: 'rgba(26,22,18,0.5)' }}>
+              <p className="text-lg font-bold text-text-primary font-mono">{formatDuration(totalFocusTime)}</p>
+              <p className="text-[10px] text-text-muted mt-0.5">Total focus</p>
             </div>
           </div>
 
@@ -272,25 +267,23 @@ export default function Focus() {
             {completedSessions.length > 0 ? (
               [...completedSessions].reverse().map((s) => {
                 const startTime = new Date(s.startTime)
-                const timeStr = startTime.toLocaleTimeString('en-US', {
-                  hour: 'numeric',
-                  minute: '2-digit'
-                })
+                const timeStr = startTime.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
                 return (
                   <div
                     key={s.id}
-                    className="flex items-start gap-2 px-3 py-2.5 rounded-xl bg-bg-card border border-border-subtle"
+                    className="flex items-start gap-2 px-3 py-2.5 rounded-xl border border-border-subtle"
+                    style={{ background: 'rgba(26,22,18,0.5)' }}
                   >
                     <div
-                      className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
-                        s.completed ? 'bg-emerald-500/20' : 'bg-red-500/20'
-                      }`}
+                      className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5"
+                      style={{
+                        background: s.completed ? 'rgba(34,197,94,0.15)' : 'rgba(239,68,68,0.15)'
+                      }}
                     >
-                      {s.completed ? (
-                        <Check size={10} className="text-emerald-400" />
-                      ) : (
-                        <Square size={10} className="text-red-400" />
-                      )}
+                      {s.completed
+                        ? <Check size={10} className="text-emerald-400" />
+                        : <Square size={10} className="text-red-400" />
+                      }
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-xs text-text-primary truncate">{s.goal || 'Focus session'}</p>
@@ -302,9 +295,9 @@ export default function Focus() {
                 )
               })
             ) : (
-              <div className="flex flex-col items-center justify-center flex-1 text-text-muted py-8">
-                <Target size={20} className="mb-2 opacity-40" />
-                <p className="text-xs text-center">No focus sessions yet.<br />Start your first one!</p>
+              <div className="flex flex-col items-center justify-center flex-1 py-8 text-text-muted">
+                <Target size={18} className="mb-2 opacity-30" />
+                <p className="text-xs text-center">No sessions yet.<br />Start your first one!</p>
               </div>
             )}
           </div>

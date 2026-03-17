@@ -5,7 +5,7 @@ function Section({ title, icon: Icon, children }) {
   return (
     <div className="glass-card p-5">
       <div className="flex items-center gap-2 mb-4 pb-3 border-b border-border-subtle">
-        <Icon size={14} className="text-accent-violet" />
+        <Icon size={14} className="text-accent-amber" />
         <h2 className="text-sm font-semibold text-text-primary">{title}</h2>
       </div>
       <div className="flex flex-col gap-4">{children}</div>
@@ -30,7 +30,7 @@ function Toggle({ value, onChange }) {
     <button
       onClick={() => onChange(!value)}
       className={`w-10 h-5.5 rounded-full transition-all relative border ${
-        value ? 'bg-accent-violet border-accent-violet' : 'bg-bg-card border-border'
+        value ? 'bg-accent-amber border-accent-amber' : 'bg-bg-card border-border'
       }`}
       style={{ height: '22px', width: '40px' }}
     >
@@ -111,7 +111,7 @@ export default function Settings() {
           className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
             saved
               ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-              : 'bg-accent-violet text-white hover:opacity-90 active:scale-95'
+              : 'bg-accent-amber text-white hover:opacity-90 active:scale-95'
           }`}
         >
           {saved ? <Check size={14} /> : <Save size={14} />}

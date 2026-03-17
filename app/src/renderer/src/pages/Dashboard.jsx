@@ -9,46 +9,45 @@ import {
   ResponsiveContainer,
   PieChart,
   Pie,
-  Cell,
-  Legend
+  Cell
 } from 'recharts'
 import StatsCard from '../components/StatsCard'
 import { TimeTooltip } from '../components/CustomTooltip'
-import { formatDuration, formatPercent, getFocusScore, CATEGORY_CONFIG } from '../utils'
+import { formatDuration, getFocusScore, CATEGORY_CONFIG } from '../utils'
 
 function FocusRing({ score }) {
-  const radius = 54
+  const radius = 52
   const circumference = 2 * Math.PI * radius
   const dash = (score / 100) * circumference
 
   return (
-    <div className="relative w-36 h-36 flex items-center justify-center">
-      <svg className="absolute inset-0 -rotate-90" width="144" height="144">
+    <div className="relative w-32 h-32 flex items-center justify-center">
+      <svg className="absolute inset-0 -rotate-90" width="128" height="128">
         <circle
-          cx="72" cy="72" r={radius}
+          cx="64" cy="64" r={radius}
           fill="none"
-          stroke="rgba(42,42,85,0.6)"
-          strokeWidth="8"
+          stroke="rgba(44,38,32,0.7)"
+          strokeWidth="7"
         />
         <circle
-          cx="72" cy="72" r={radius}
+          cx="64" cy="64" r={radius}
           fill="none"
-          stroke="url(#focusGradient)"
-          strokeWidth="8"
+          stroke="url(#focusGrad)"
+          strokeWidth="7"
           strokeLinecap="round"
           strokeDasharray={`${dash} ${circumference}`}
           style={{ transition: 'stroke-dasharray 1s ease' }}
         />
         <defs>
-          <linearGradient id="focusGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#7C3AED" />
-            <stop offset="100%" stopColor="#06B6D4" />
+          <linearGradient id="focusGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#FCD34D" />
+            <stop offset="100%" stopColor="#F97316" />
           </linearGradient>
         </defs>
       </svg>
       <div className="text-center">
         <p className="text-3xl font-bold gradient-text">{score}</p>
-        <p className="text-[10px] text-text-muted mt-0.5 uppercase tracking-wider">Focus</p>
+        <p className="text-[10px] text-text-muted mt-0.5 uppercase tracking-widest">Score</p>
       </div>
     </div>
   )
@@ -64,18 +63,15 @@ function AppRow({ app, rank, maxTime }) {
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between mb-1">
           <span className="text-sm text-text-primary font-medium truncate">{app.displayName}</span>
-          <span className="text-xs text-text-secondary ml-2 shrink-0">{formatDuration(app.totalTime)}</span>
+          <span className="text-xs text-text-secondary ml-2 shrink-0 font-mono">{formatDuration(app.totalTime)}</span>
         </div>
         <div className="progress-bar">
-          <div
-            className="progress-fill"
-            style={{ width: `${pct}%`, background: cfg.color }}
-          />
+          <div className="progress-fill" style={{ width: `${pct}%`, background: cfg.color }} />
         </div>
       </div>
       <span
-        className="text-[10px] px-1.5 py-0.5 rounded-md font-medium shrink-0"
-        style={{ background: `${cfg.color}20`, color: cfg.color }}
+        className="text-[10px] px-1.5 py-0.5 rounded font-medium shrink-0"
+        style={{ background: `${cfg.color}18`, color: cfg.color }}
       >
         {cfg.label}
       </span>
@@ -88,10 +84,7 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true)
 
   const load = useCallback(async () => {
-    if (!window.focusflow) {
-      setLoading(false)
-      return
-    }
+    if (!window.focusflow) { setLoading(false); return }
     try {
       const result = await window.focusflow.data.today()
       setData(result)
@@ -104,12 +97,8 @@ export default function Dashboard() {
 
   useEffect(() => {
     load()
-    // Refresh every 30s
     const interval = setInterval(load, 30000)
-    // Refresh on new session
-    if (window.focusflow) {
-      window.focusflow.tracking.onSessionEnded(() => load())
-    }
+    if (window.focusflow) window.focusflow.tracking.onSessionEnded(() => load())
     return () => clearInterval(interval)
   }, [load])
 
@@ -123,7 +112,6 @@ export default function Dashboard() {
   const topApps = data?.topApps || []
   const maxAppTime = topApps[0]?.totalTime || 1
 
-  // Hourly chart data
   const hourlyData = (data?.hourlyBreakdown || [])
     .filter((h) => h.hour >= 7 && h.hour <= 22)
     .map((h) => ({
@@ -131,7 +119,6 @@ export default function Dashboard() {
       time: h.totalTime
     }))
 
-  // Category pie data
   const catData = Object.entries(data?.categoryBreakdown || {})
     .filter(([, v]) => v > 0)
     .map(([key, value]) => ({
@@ -145,7 +132,7 @@ export default function Dashboard() {
     return (
       <div className="flex items-center justify-center h-full">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 rounded-full border-2 border-accent-violet border-t-transparent animate-spin" />
+          <div className="w-7 h-7 rounded-full border-2 border-accent-amber border-t-transparent animate-spin" />
           <p className="text-text-muted text-sm">Loading your data...</p>
         </div>
       </div>
@@ -153,107 +140,85 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="flex flex-col gap-6 animate-fade-in">
+    <div className="flex flex-col gap-5 animate-fade-in">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-text-primary">{greeting} 👋</h1>
-          <p className="text-sm text-text-secondary mt-0.5">
+          <h1 className="text-lg font-bold text-text-primary">{greeting}</h1>
+          <p className="text-sm text-text-muted mt-0.5">
             {now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
           </p>
         </div>
         {totalTime > 0 && (
-          <div className="glass-card px-4 py-2 flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-emerald-400 pulse-ring" />
-            <span className="text-sm text-text-secondary">
-              Tracked <span className="text-text-primary font-semibold">{formatDuration(totalTime)}</span> today
+          <div className="glass-card px-3.5 py-2 flex items-center gap-2">
+            <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-ring" />
+            <span className="text-xs text-text-secondary">
+              <span className="text-text-primary font-semibold font-mono">{formatDuration(totalTime)}</span> tracked today
             </span>
           </div>
         )}
       </div>
 
       {/* Stats row */}
-      <div className="grid grid-cols-4 gap-4">
-        <StatsCard
-          icon={Clock}
-          label="Total time today"
-          value={formatDuration(totalTime)}
-          color="#7C3AED"
-        />
-        <StatsCard
-          icon={Zap}
-          label="Deep focus time"
-          value={formatDuration(focusTime)}
-          color="#06B6D4"
-        />
-        <StatsCard
-          icon={MonitorSpeaker}
-          label="Apps used"
-          value={topApps.length}
-          color="#10B981"
-        />
-        <StatsCard
-          icon={Target}
-          label="Sessions completed"
-          value={data?.focusSessions?.filter((s) => s.completed).length || 0}
-          color="#F59E0B"
-        />
+      <div className="grid grid-cols-4 gap-3">
+        <StatsCard icon={Clock}         label="Total time today"     value={formatDuration(totalTime)} color="#F59E0B" />
+        <StatsCard icon={Zap}           label="Deep focus time"      value={formatDuration(focusTime)} color="#0D9488" />
+        <StatsCard icon={MonitorSpeaker} label="Apps used"           value={topApps.length}            color="#3B82F6" />
+        <StatsCard icon={Target}        label="Sessions completed"   value={data?.focusSessions?.filter((s) => s.completed).length || 0} color="#22C55E" />
       </div>
 
       {/* Main content */}
       <div className="grid grid-cols-3 gap-4">
-        {/* Hourly activity chart */}
+        {/* Hourly activity */}
         <div className="col-span-2 glass-card p-5">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h2 className="text-sm font-semibold text-text-primary">Activity Today</h2>
-              <p className="text-xs text-text-muted mt-0.5">Hours of tracked time per hour</p>
-            </div>
+          <div className="mb-4">
+            <h2 className="text-sm font-semibold text-text-primary">Activity Today</h2>
+            <p className="text-xs text-text-muted mt-0.5">Tracked time per hour</p>
           </div>
           {hourlyData.length > 0 ? (
-            <ResponsiveContainer width="100%" height={180}>
-              <BarChart data={hourlyData} barSize={14}>
+            <ResponsiveContainer width="100%" height={170}>
+              <BarChart data={hourlyData} barSize={12}>
                 <XAxis
                   dataKey="hour"
-                  tick={{ fill: '#475569', fontSize: 10 }}
+                  tick={{ fill: '#57534E', fontSize: 10 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis hide />
                 <Tooltip
                   content={<TimeTooltip />}
-                  cursor={{ fill: 'rgba(124,58,237,0.08)', radius: 6 }}
+                  cursor={{ fill: 'rgba(245,158,11,0.07)', radius: 6 }}
                 />
                 <Bar dataKey="time" radius={[4, 4, 0, 0]}>
                   {hourlyData.map((entry, i) => (
                     <Cell
                       key={i}
-                      fill={entry.time > 0 ? 'url(#barGradient)' : 'rgba(42,42,85,0.4)'}
+                      fill={entry.time > 0 ? 'url(#barGrad)' : 'rgba(44,38,32,0.5)'}
                     />
                   ))}
                 </Bar>
                 <defs>
-                  <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#7C3AED" />
-                    <stop offset="100%" stopColor="#7C3AED60" />
+                  <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#F59E0B" />
+                    <stop offset="100%" stopColor="#F59E0B50" />
                   </linearGradient>
                 </defs>
               </BarChart>
             </ResponsiveContainer>
           ) : (
             <div className="h-44 flex flex-col items-center justify-center text-text-muted">
-              <TrendingUp size={24} className="mb-2 opacity-40" />
-              <p className="text-sm">No activity recorded yet</p>
-              <p className="text-xs mt-1">Start using your computer to see data</p>
+              <TrendingUp size={22} className="mb-2 opacity-30" />
+              <p className="text-sm">No activity yet</p>
+              <p className="text-xs mt-1 opacity-60">Start using your computer to see data</p>
             </div>
           )}
         </div>
 
-        {/* Focus ring + category */}
+        {/* Focus ring + category breakdown */}
         <div className="glass-card p-5 flex flex-col items-center gap-4">
-          <div>
-            <h2 className="text-sm font-semibold text-text-primary text-center">Focus Score</h2>
-            <p className="text-xs text-text-muted text-center mt-0.5">Based on today's activity</p>
+          <div className="text-center">
+            <h2 className="text-sm font-semibold text-text-primary">Focus Score</h2>
+            <p className="text-xs text-text-muted mt-0.5">Based on today's activity</p>
           </div>
           <FocusRing score={focusScore} />
           <div className="w-full flex flex-col gap-1.5">
@@ -261,13 +226,11 @@ export default function Dashboard() {
               <div key={cat.name} className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full shrink-0" style={{ background: cat.color }} />
                 <span className="text-xs text-text-secondary flex-1 truncate">{cat.name}</span>
-                <span className="text-xs text-text-primary font-medium">
-                  {formatDuration(cat.value)}
-                </span>
+                <span className="text-xs text-text-primary font-mono">{formatDuration(cat.value)}</span>
               </div>
             ))}
             {catData.length === 0 && (
-              <p className="text-xs text-text-muted text-center">No data yet</p>
+              <p className="text-xs text-text-muted text-center py-2">No data yet</p>
             )}
           </div>
         </div>
@@ -288,8 +251,8 @@ export default function Dashboard() {
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center h-24 text-text-muted">
-            <Coffee size={20} className="mb-2 opacity-40" />
+          <div className="flex flex-col items-center justify-center h-20 text-text-muted">
+            <Coffee size={18} className="mb-2 opacity-30" />
             <p className="text-sm">No apps tracked yet today</p>
           </div>
         )}

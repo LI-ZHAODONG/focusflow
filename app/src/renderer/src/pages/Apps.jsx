@@ -75,8 +75,8 @@ export default function Apps() {
                   <Tooltip
                     formatter={(v) => formatDuration(v)}
                     contentStyle={{
-                      background: '#14142A',
-                      border: '1px solid #2A2A55',
+                      background: '#1A1612',
+                      border: '1px solid #3D3530',
                       borderRadius: 8,
                       fontSize: 12
                     }}
@@ -143,7 +143,7 @@ export default function Apps() {
                   }`}
                   style={
                     active
-                      ? { background: isAll ? '#7C3AED' : cfg?.color, borderColor: 'transparent' }
+                      ? { background: isAll ? '#F59E0B' : cfg?.color, borderColor: 'transparent' }
                       : {}
                   }
                 >

@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
-import { Check, Zap, Crown } from 'lucide-react'
+import { Check, Zap, Crown, ArrowRight } from 'lucide-react'
 
 const PLANS = [
   {
@@ -9,7 +9,8 @@ const PLANS = [
     price: '$0',
     period: 'forever',
     desc: 'Everything you need to start tracking your focus.',
-    color: '#7C3AED',
+    color: '#57534E',
+    bg: '#F5F5F4',
     cta: 'Download Free',
     ctaStyle: 'secondary',
     features: [
@@ -29,9 +30,10 @@ const PLANS = [
     price: '$7',
     period: 'per month',
     desc: 'Deep insights and unlimited history for power users.',
-    color: '#06B6D4',
+    color: '#D97706',
+    bg: '#FEF3C7',
     cta: 'Start Free Trial',
-    ctaStyle: 'primary',
+    ctaStyle: 'amber',
     popular: true,
     features: [
       'Everything in Free',
@@ -61,66 +63,71 @@ export default function Pricing() {
   }, [])
 
   return (
-    <section id="pricing" ref={ref} className="py-24 px-6">
+    <section id="pricing" ref={ref} className="py-24 px-6" style={{ background: '#F3F1EC' }}>
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-16">
-          <div className="tag inline-flex mb-4 reveal">Pricing</div>
-          <h2 className="reveal text-4xl md:text-5xl font-black tracking-tight" style={{ transitionDelay: '0.1s' }}>
+          <p className="reveal section-label mb-3">Pricing</p>
+          <h2 className="reveal text-4xl md:text-5xl font-black tracking-tight text-ink"
+            style={{ transitionDelay: '0.1s' }}>
             Simple, honest
-            <span className="gradient-text"> pricing</span>
+            <br />
+            <span className="gradient-text">pricing.</span>
           </h2>
-          <p className="reveal text-lg text-slate-500 mt-4" style={{ transitionDelay: '0.2s' }}>
+          <p className="reveal text-lg text-ink-secondary mt-4"
+            style={{ transitionDelay: '0.2s' }}>
             Start free. Upgrade only when you need more.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 gap-5">
           {PLANS.map((plan, i) => (
             <div
               key={plan.name}
-              className={`reveal relative rounded-3xl p-8 flex flex-col gap-6 transition-all ${
-                plan.popular ? 'glass-bright' : 'glass'
+              className={`reveal relative rounded-2xl p-8 flex flex-col gap-6 transition-all ${
+                plan.popular ? '' : 'card'
               }`}
               style={{
                 transitionDelay: `${i * 120}ms`,
-                border: plan.popular ? '1px solid rgba(6,182,212,0.3)' : '1px solid rgba(31,31,66,0.8)',
-                boxShadow: plan.popular ? '0 0 60px rgba(6,182,212,0.08)' : 'none'
+                ...(plan.popular
+                  ? { background: '#FFFFFF', border: '2px solid #F59E0B',
+                      boxShadow: '0 8px 48px rgba(245,158,11,0.15)' }
+                  : {})
               }}
             >
               {plan.popular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2">
                   <span className="px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider text-white"
-                    style={{ background: 'linear-gradient(135deg, #7C3AED, #06B6D4)' }}>
+                    style={{ background: 'linear-gradient(135deg, #F59E0B, #EA580C)' }}>
                     Most Popular
                   </span>
                 </div>
               )}
 
-              {/* Header */}
+              {/* Plan header */}
               <div>
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-8 h-8 rounded-xl flex items-center justify-center"
-                    style={{ background: `${plan.color}15`, border: `1px solid ${plan.color}30` }}>
-                    <plan.icon size={15} style={{ color: plan.color }} />
+                <div className="flex items-center gap-2.5 mb-4">
+                  <div className="w-9 h-9 rounded-xl flex items-center justify-center"
+                    style={{ background: plan.bg }}>
+                    <plan.icon size={16} style={{ color: plan.color }} />
                   </div>
-                  <span className="font-bold text-white">{plan.name}</span>
+                  <span className="font-bold text-ink text-lg">{plan.name}</span>
                 </div>
-                <div className="flex items-baseline gap-1 mb-1">
-                  <span className="text-4xl font-black" style={{ color: plan.color }}>{plan.price}</span>
-                  <span className="text-slate-500 text-sm">/{plan.period}</span>
+                <div className="flex items-baseline gap-1.5 mb-2">
+                  <span className="text-5xl font-black text-ink">{plan.price}</span>
+                  <span className="text-ink-muted text-sm">/{plan.period}</span>
                 </div>
-                <p className="text-sm text-slate-500">{plan.desc}</p>
+                <p className="text-sm text-ink-secondary">{plan.desc}</p>
               </div>
 
               {/* Features */}
-              <ul className="flex flex-col gap-3 flex-1">
+              <ul className="flex flex-col gap-2.5 flex-1">
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-center gap-3 text-sm">
                     <div className="w-4 h-4 rounded-full flex items-center justify-center shrink-0"
-                      style={{ background: `${plan.color}20` }}>
+                      style={{ background: plan.bg }}>
                       <Check size={10} style={{ color: plan.color }} />
                     </div>
-                    <span className="text-slate-300">{f}</span>
+                    <span className="text-ink-secondary">{f}</span>
                   </li>
                 ))}
               </ul>
@@ -128,20 +135,21 @@ export default function Pricing() {
               {/* CTA */}
               <a
                 href="#download"
-                className={plan.ctaStyle === 'primary' ? 'btn-primary justify-center' : 'btn-secondary justify-center'}
-                style={plan.ctaStyle === 'primary' ? {
-                  background: `linear-gradient(135deg, #7C3AED, #06B6D4)`,
-                  borderColor: 'transparent'
-                } : {}}
+                className={`${
+                  plan.ctaStyle === 'amber'
+                    ? 'btn-amber'
+                    : 'btn-secondary'
+                } justify-center`}
               >
                 {plan.cta}
+                {plan.ctaStyle === 'amber' && <ArrowRight size={15} />}
               </a>
             </div>
           ))}
         </div>
 
-        <p className="reveal text-center text-sm text-slate-600 mt-8" style={{ transitionDelay: '0.3s' }}>
-          No credit card required for free plan · Cancel anytime · 14-day money-back guarantee on Pro
+        <p className="reveal text-center text-sm text-ink-muted mt-8" style={{ transitionDelay: '0.3s' }}>
+          No credit card required for free plan · Cancel anytime · 14-day money-back on Pro
         </p>
       </div>
     </section>

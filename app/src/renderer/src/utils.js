@@ -58,14 +58,14 @@ export function getLast30Days() {
 }
 
 export const CATEGORY_CONFIG = {
-  coding: { label: 'Coding', color: '#7C3AED', emoji: '💻' },
-  browsing: { label: 'Browsing', color: '#F59E0B', emoji: '🌐' },
-  communication: { label: 'Communication', color: '#06B6D4', emoji: '💬' },
+  coding: { label: 'Coding', color: '#F59E0B', emoji: '💻' },
+  browsing: { label: 'Browsing', color: '#3B82F6', emoji: '🌐' },
+  communication: { label: 'Communication', color: '#0D9488', emoji: '💬' },
   entertainment: { label: 'Entertainment', color: '#EF4444', emoji: '🎮' },
-  productivity: { label: 'Productivity', color: '#10B981', emoji: '📋' },
-  terminal: { label: 'Terminal', color: '#84CC16', emoji: '⌨️' },
+  productivity: { label: 'Productivity', color: '#22C55E', emoji: '📋' },
+  terminal: { label: 'Terminal', color: '#A3E635', emoji: '⌨️' },
   system: { label: 'System', color: '#6B7280', emoji: '⚙️' },
-  other: { label: 'Other', color: '#475569', emoji: '📦' }
+  other: { label: 'Other', color: '#78716C', emoji: '📦' }
 }
 
 export function getFocusScore(categoryBreakdown) {

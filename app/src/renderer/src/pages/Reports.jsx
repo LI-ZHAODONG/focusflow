@@ -99,7 +99,7 @@ export default function Reports() {
               onClick={() => setRange(opt.id)}
               className={`px-4 py-2 rounded-xl text-sm font-medium border transition-all ${
                 range === opt.id
-                  ? 'bg-accent-violet text-white border-accent-violet'
+                  ? 'bg-accent-amber text-bg-primary border-accent-amber'
                   : 'bg-bg-card text-text-secondary border-border-subtle hover:text-text-primary hover:border-border'
               }`}
             >
@@ -138,7 +138,7 @@ export default function Reports() {
         </div>
         {loading ? (
           <div className="h-48 flex items-center justify-center">
-            <div className="w-6 h-6 rounded-full border-2 border-accent-violet border-t-transparent animate-spin" />
+            <div className="w-6 h-6 rounded-full border-2 border-accent-amber border-t-transparent animate-spin" />
           </div>
         ) : (
           <ResponsiveContainer width="100%" height={200}>
@@ -152,7 +152,7 @@ export default function Reports() {
               <YAxis hide />
               <Tooltip
                 content={<TimeTooltip />}
-                cursor={{ fill: 'rgba(124,58,237,0.06)', radius: 6 }}
+                cursor={{ fill: 'rgba(245,158,11,0.06)', radius: 6 }}
               />
               <Bar dataKey="total" radius={[5, 5, 0, 0]}>
                 {dailyData.map((entry, i) => (
@@ -163,19 +163,19 @@ export default function Reports() {
                         ? 'url(#todayGradient)'
                         : entry.total > 0
                           ? 'url(#dayGradient)'
-                          : 'rgba(42,42,85,0.4)'
+                          : 'rgba(44,38,32,0.4)'
                     }
                   />
                 ))}
               </Bar>
               <defs>
                 <linearGradient id="dayGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#7C3AED" />
-                  <stop offset="100%" stopColor="#7C3AED50" />
+                  <stop offset="0%" stopColor="#F59E0B" />
+                  <stop offset="100%" stopColor="#F59E0B50" />
                 </linearGradient>
                 <linearGradient id="todayGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#06B6D4" />
-                  <stop offset="100%" stopColor="#06B6D450" />
+                  <stop offset="0%" stopColor="#FCD34D" />
+                  <stop offset="100%" stopColor="#FCD34D50" />
                 </linearGradient>
               </defs>
             </BarChart>
